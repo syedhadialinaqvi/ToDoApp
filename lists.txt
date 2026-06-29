@@ -1,0 +1,394 @@
+https://chatgpt.com/share/6a3fddda-7d38-83ee-b905-faa6770e7abe
+
+**A list is an ordered, mutable (changeable) collection that stores multiple items.
+
+example:
+tasks = ["Study Python", "Exercise", "Read Book"]
+
+1. Creating Lists
+Empty List
+# method 1
+tasks = []
+# method 2
+tasks = list()
+
+#-->List with Values
+tasks = ["Study", "Sleep", "Eat"]
+#Mixed Data Types
+data = ["Ali", 20, True, 3.14]
+
+
+---------------------------------------------------------------------
+
+2. Accessing Items (Indexing)
+
+# Indexes start from 0.
+
+tasks = ["Study", "Exercise", "Sleep"]
+print(tasks[0]) # Study
+print(tasks[1]) # Exercise
+print(tasks[-1]) # Sleep
+print(tasks[-2]) #it means second last, output: Exercise
+------------------------------------------------------------------------
+
+3. Updating Items
+tasks = ["Study", "Sleep"]
+tasks[1] = "Exercise"
+print(tasks)
+#Output: ['Study', 'Exercise']
+--------------------------------------------------------------------------
+
+4. Adding Items
+
+# append()
+#Adds item at the end.
+tasks = ["Study"]
+tasks.append("Exercise")
+print(tasks) #Output ['Study', 'Exercise']
+#Multiple appends
+tasks.append("Sleep")
+tasks.append("Read")
+
+
+#insert() -> Insert at specific index.
+tasks = ["Study", "Sleep"]
+tasks.insert(1, "Exercise")
+print(tasks) #Output ['Study', 'Exercise', 'Sleep']
+
+-----------------------------------------------------------------------------
+
+
+5. Removing Items
+
+#remove() -> Removes by value.
+
+tasks = ["Study", "Exercise", "Sleep"]
+tasks.remove("Exercise")
+print(tasks) # Output : ['Study', 'Sleep']
+
+
+# If value doesn't exist
+
+tasks.remove("Run") #Output : ValueError
+
+#pop() -> Removes by index.
+tasks = ["Study", "Exercise", "Sleep"]
+tasks.pop(1)
+print(tasks) # Output:['Study', 'Sleep']
+
+#Remove last item
+tasks.pop()
+#Store removed item
+removed = tasks.pop()
+print(removed) # Output :Sleep
+
+
+# del
+tasks = ["Study", "Exercise", "Sleep"]
+del tasks[1]
+print(tasks) # Output :['Study', 'Sleep']
+
+#Delete entire list
+del tasks
+
+
+# clear()
+tasks = ["Study", "Exercise"]
+tasks.clear()
+print(tasks) #Output: []
+
+------------------------------------------------------------------------
+
+
+
+6. Checking if Item Exists
+tasks = ["Study", "Exercise"]
+
+print("Study" in tasks)
+
+# Output: True
+
+print("Sleep" in tasks) # Output: False
+
+# Using if
+if "Study" in tasks:
+    print("Found")
+
+
+----------------------------------------------------------------
+
+7. Length of List
+tasks = ["Study", "Exercise", "Sleep"]
+print(len(tasks)) # Output :3
+----------------------------------------------------------------
+
+8. Looping Through List
+for loop
+tasks = ["Study", "Exercise", "Sleep"]
+for task in tasks:
+    print(task)
+
+#Output
+#Study
+#Exercise
+#Sleep
+
+
+With index
+
+for i, task in enumerate(tasks):
+    print(i, task)
+
+Output
+
+0 Study
+1 Exercise
+2 Sleep
+
+# Using range
+
+for i in range(len(tasks)):
+    print(tasks[i])
+
+
+------------------------------------------------------------------------------
+
+
+
+
+
+
+9. Slicing
+
+tasks = ["A", "B", "C", "D", "E"]
+print(tasks[1:4])
+#Output :['B', 'C', 'D']
+
+#First three
+print(tasks[:3])
+
+#From third onward
+print(tasks[2:])
+
+#Copy list
+copy = tasks[:]
+
+#Reverse
+print(tasks[::-1]) # [start:end:order] when you write -1 in order it automatically become --> [end:start:1]
+
+--------------------------------------------------------------------
+
+
+10. Searching
+# index()
+tasks = ["Study", "Exercise", "Sleep"]
+print(tasks.index("Exercise"))# Output: 1
+
+#If not found
+tasks.index("Run") #Output: ValueError
+
+#count()
+tasks = ["Study", "Study", "Exercise"]
+print(tasks.count("Study")) # Output: 2
+
+
+-------------------------------------------------------------------------
+
+11. Sorting
+#sort()
+tasks = ["Orange", "Apple", "Banana"]
+tasks.sort()
+print(tasks) # Output ['Apple', 'Banana', 'Orange']
+
+#Descending
+tasks.sort(reverse=True)
+
+nums = [4, 1, 8, 2]
+nums.sort()
+print(nums)
+
+---------------------------------------------
+12. sorted()
+
+#Creates a new sorted list.
+
+tasks = ["Orange", "Apple", "Banana"]
+new = sorted(tasks)
+
+print(tasks)
+print(new)
+
+------------------------------------------------------
+13. Reverse
+tasks = ["A", "B", "C"]
+
+tasks.reverse()
+print(tasks) # Output : ['C', 'B', 'A']
+
+
+---------------------------------------------------
+14. Copying Lists
+
+#Wrong
+a = ["Study"]
+b = a
+#Both point to same list.
+
+
+#Correct
+b = a.copy()
+b = a[:]
+
+
+
+
+-------------------------------------------------------------------
+
+
+
+
+15. Joining Lists
+
+a = ["Study"]
+b = ["Exercise"]
+
+c = a + b
+
+print(c) # Output : ['Study', 'Exercise']
+
+# Using extend()
+a.extend(b)
+print(a) # Output ['Study', 'Exercise']
+------------------------------------------
+-
+16. Nested Lists
+
+tasks = [
+    ["Study", False],
+    ["Exercise", True]
+]
+
+#Access
+print(tasks[0]) # Output : ['Study', False]
+
+print(tasks[0][0]) #Output: Study
+
+Completed status
+
+print(tasks[0][1])
+Output
+False
+
+Update status
+
+tasks[0][1] = True
+
+
+
+17. List Comprehension
+
+Basic
+
+numbers = [1,2,3,4,5]
+
+squares = [n*n for n in numbers]
+
+print(squares)
+
+Output
+
+[1,4,9,16,25]
+
+Condition
+
+even = [n for n in numbers if n % 2 == 0]
+
+print(even)
+
+Output
+
+[2,4]
+
+Uppercase tasks
+
+tasks = ["study", "exercise"]
+
+upper = [task.upper() for task in tasks]
+18. Useful Built-in Functions
+numbers = [4,7,1,9]
+
+len(numbers)
+4
+max(numbers)
+9
+min(numbers)
+1
+sum(numbers)
+21
+any([False, False, True])
+True
+all([True, True, True])
+True
+19. Common Operations
+
+Concatenation
+
+a + b
+
+Repetition
+
+["Task"] * 3
+
+Output
+
+['Task', 'Task', 'Task']
+
+Membership
+
+"Study" in tasks
+
+Not in
+
+"Run" not in tasks
+20. Practical To-Do List Example
+tasks = []
+
+tasks.append("Study Python")
+tasks.append("Exercise")
+tasks.append("Read Book")
+
+print(tasks)
+
+Output
+
+['Study Python', 'Exercise', 'Read Book']
+
+Delete a task
+
+tasks.remove("Exercise")
+
+Mark completed
+
+tasks = [
+    ["Study Python", False],
+    ["Exercise", False]
+]
+
+tasks[0][1] = True
+
+print(tasks)
+
+Output
+
+[['Study Python', True], ['Exercise', False]]
+
+Display all tasks
+
+for i, task in enumerate(tasks, start=1):
+    status = "✓" if task[1] else "✗"
+    print(f"{i}. {task[0]} [{status}]")
+
+Output
+
+1. Study Python [✓]
+2. Exercise [✗]
